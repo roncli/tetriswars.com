@@ -14,6 +14,10 @@ module.exports = {
     },
     "/matcherino": {
         type: "temporary",
-        path: "https://matcherino.com/tournaments/208143"
+        path: "https://matcherino.com/tournaments/228556"
+    },
+    "/register": {
+        type: "temporary",
+        path: "https://forms.cloud.microsoft/r/RFKW17ZRPv"
     }
 };
