@@ -1,3 +1,5 @@
+const path = require("path");
+
 /** @type {{[x: string]: {type: "permanent"|"temporary"|"file", path: string, contentType?: string}}} */
 module.exports = {
     "/twitch": {
@@ -15,5 +17,10 @@ module.exports = {
     "/matcherino": {
         type: "temporary",
         path: "https://matcherino.com/tournaments/208143"
+    },
+    "/css/reset.css": {
+        type: "file",
+        path: path.join(__dirname, "../node_modules/the-new-css-reset/css/reset.css"),
+        contentType: "text/css"
     }
 };

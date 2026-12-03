@@ -1,0 +1,49 @@
+#slideshow {
+    width: 350px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: transparent;
+    font-family: "Bebas Neue";
+    line-height: 1;
+    will-change: transform;
+    transform: translateY(0);
+    transition: transform 700ms ease-in-out;
+}
+
+#slideshow > div {
+    height: 125px;
+    width: 350px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 350px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+    margin: 0;
+    white-space: nowrap;
+}
+
+#slideshow > div > div {
+    font-size: 40px;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#slideshow > div img {
+    vertical-align: middle;
+    width: 40px;
+    height: 40px;
+    display: inline-block;
+    object-fit: cover;
+}
+
+#slideshow > div > div.title.event {
+    font-size: 80px;
+}

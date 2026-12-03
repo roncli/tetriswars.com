@@ -14,7 +14,7 @@ class IndexView {
      * @returns {string} An HTML string of the page.
      */
     static get(data) {
-        const {head, title, html, protocol, host, originalUrl, year, version} = data;
+        const {head, title, html, protocol, host, originalUrl, year, version, user} = data;
 
         return /* html */`
             <html>
@@ -49,10 +49,22 @@ class IndexView {
                 </head>
                 <body>
                     <div id="header">
-                        <img src="/images/logo-128.png" alt="Classic Tetris Wars Logo" id="headerlogo" />
-                        <div id="headertext">
-                            <h1>Classic Tetris Wars</h1><br />
-                            <h2>8-Player Tetris Matches</h2>
+                        <div id="headergrid">
+                            <div id="title">
+                                <img src="/images/logo-128.png" alt="Classic Tetris Wars Logo" id="headerlogo" />
+                                <div id="headertext">
+                                    <h1>Classic Tetris Wars</h1><br />
+                                    <h2>8-Player Tetris Matches</h2>
+                                </div>
+                            </div>
+                            <div id="menu">
+                                ${user ? /* html */`
+                                    <a href="/streamers">Streamers</a>
+                                    <a href="/logout">Logout</a>
+                                ` : /* html */`
+                                    <button id="login"><img src="/images/discord-40.png" alt="Discord Logo" /> Login with Discord</button>
+                                `}
+                            </div>
                         </div>
                     </div>
                     <div id="body">

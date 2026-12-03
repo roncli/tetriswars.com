@@ -1,12 +1,12 @@
 {
     "extends": "../tsconfig.json",
-    "outDir": "../.vscode/ts-browser",
     "compilerOptions": {
-        "lib": ["dom", "es2022"],
-        "target": "es2022"
+        "lib": ["DOM", "DOM.Iterable", "ES2022"],
+        "outDir": "../.vscode/ts-browser",
+        "rootDir": ".."
     },
     "include": [
         "**/*.js",
-        "../types/browser/*.d.ts"
+        "../types/browser/*.d.ts",
     ]
 }

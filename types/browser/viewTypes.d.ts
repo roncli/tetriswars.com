@@ -1,3 +1,5 @@
+import User from "../../src/models/user"
+
 declare namespace ViewTypes {
     type IndexViewParameters = {
         head: string
@@ -8,6 +10,12 @@ declare namespace ViewTypes {
         originalUrl: string
         year: number
         version: string
+        user: User
+    }
+
+    type StreamWidgetViewParameters = {
+        head: string
+        html: string
     }
 }
 

@@ -29,7 +29,7 @@ class Cache {
      */
     static invalidate(invalidators) {
         for (const invalidator of invalidators) {
-            const list = /** @type {string[]} */(this.#cache.get(invalidator)) || []; // eslint-disable-line @stylistic/no-extra-parens
+            const list = /** @type {string[]} */(this.#cache.get(invalidator)) || [];
             for (const key of list) {
                 this.#cache.delete(key);
             }
@@ -49,7 +49,7 @@ class Cache {
         this.#cache.set(key, value, {ttl});
         if (invalidators) {
             for (const invalidator of invalidators) {
-                const list = /** @type {string[]} */(this.#cache.get(invalidator)) || []; // eslint-disable-line @stylistic/no-extra-parens
+                const list = /** @type {string[]} */(this.#cache.get(invalidator)) || [];
                 list.push(key);
                 this.#cache.set(invalidator, list);
             }

@@ -14,7 +14,7 @@ const Common = require("../includes/common"),
 class Home extends RouterBase {
     // MARK: static get route
     /**
-     * Retrieves the route parameters for the class.
+     * Retrieves the route parameters for the controller.
      * @returns {RouterBase.Route} The route parameters.
      */
     static get route() {

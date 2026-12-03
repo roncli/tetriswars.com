@@ -1,0 +1,11 @@
+body {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 125px;
+    font-family: "Bebas Neue";
+    font-size: 125px;
+    margin: 0;
+    padding: 7px 20px 0;
+    box-sizing: border-box;
+}

@@ -7,7 +7,8 @@ const HtmlMinifierTerser = require("html-minifier-terser"),
     IndexView = require("../../public/views/index"),
     Minify = require("@roncli/node-minify"),
     pjson = require("../../package.json"),
-    RouterBase = require("hot-router").RouterBase;
+    RouterBase = require("hot-router").RouterBase,
+    WidgetView = require("../../public/views/stream/widget");
 
 // MARK: class Common
 /**
@@ -64,7 +65,55 @@ class Common extends RouterBase {
                 host: req.get("host"),
                 originalUrl: req.originalUrl,
                 year: new Date().getFullYear(),
-                version: pjson.version
+                version: pjson.version,
+                user: req.user
+            }),
+            {
+                collapseBooleanAttributes: true,
+                collapseWhitespace: true,
+                conservativeCollapse: true,
+                decodeEntities: true,
+                html5: true,
+                removeAttributeQuotes: true,
+                removeComments: true,
+                removeEmptyAttributes: true,
+                removeOptionalTags: true,
+                removeRedundantAttributes: true,
+                useShortDoctype: true
+            }
+        );
+    }
+
+    // MARK: static widget
+    /**
+     * Generates a widget from the provided HTML using a common template.
+     * @param {CommonTypes.Files} files The files to include in the widget.
+     * @param {string} head The HTML to insert into the header.
+     * @param {string} html The HTML to make a widget from.
+     * @returns {Promise<string>} The HTML of the widget.
+     */
+    static widget(files, head, html) {
+        if (!files) {
+            files = {js: [], css: []};
+        }
+
+        if (!files.js) {
+            files.js = [];
+        }
+
+        if (!files.css) {
+            files.css = [];
+        }
+
+        files.css.unshift("/css/stream/widget.css");
+        files.css.unshift("/css/reset.css");
+
+        head = `${head} ${Minify.combine(files.js, "js")} ${Minify.combine(files.css, "css")}`;
+
+        return HtmlMinifierTerser.minify(
+            WidgetView.get({
+                head,
+                html
             }),
             {
                 collapseBooleanAttributes: true,
