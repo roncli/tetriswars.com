@@ -4,6 +4,12 @@ The official website for Classic Tetris Wars.  You can see this site in action a
 
 ## Version History
 
+### v0.0.5 - 12/2/2026
+
+- Updated redirect for Matcherino and Register.
+- Package updates.
+- Node.js 26 runtime.
+
 ### v0.0.4 - 10/2/2026
 
 - Updated redirect for Matcherino.
