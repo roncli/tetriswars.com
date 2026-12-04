@@ -1,5 +1,5 @@
 # Get Node LTS Alpine.
-FROM node:26.13.1-alpine
+FROM node:26.14.0-alpine
 
 # Create /var/www directory.
 RUN mkdir -p /var/www
